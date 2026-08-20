@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0" />
+  <title>Mis 15 Años — Isabella</title>
+  <meta name="description" content="Te invito a celebrar mis 15 Años. Isabella — 10 de Octubre de 2026, Montería." />
+  <meta name="theme-color" content="#fcf8f6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Audio Element (Audio starts after seal interaction) -->
+  <audio id="bg-audio" loop preload="auto">
+    <source src="musica/Chayanne%20-%20Tiempo%20De%20Vals%20(Audio).mp3" type="audio/mpeg" />
+    Tu navegador no soporta el reproductor de audio.
+  </audio>
+
+  <!-- Floating Music Toggle Control (Hidden until envelope opened) -->
+  <button id="music-toggle" class="music-toggle hidden" aria-label="Controlar música" title="Música">
+    <svg class="icon-speaker-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    </svg>
+    <svg class="icon-speaker-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- Particle Container for Floating Flowers -->
+  <div id="particle-container" class="particle-container" aria-hidden="true"></div>
+
+  <!-- Mobile Viewport Wrapper -->
+  <div class="mobile-wrapper">
+
+    <!-- ========================================== -->
+    <!-- PANTALLA 1 — SOBRE DE ENTRADA              -->
+    <!-- ========================================== -->
+    <section id="screen-1" class="screen screen-envelope">
+      <div class="envelope-container">
+        <div class="envelope-card">
+          <img src="sobre.png" alt="Sobre de Invitación" class="envelope-img" />
+          
+          <!-- Central Gold Seal Button -->
+          <button id="seal-btn" class="seal-button" aria-label="Abrir invitación de Isabella">
+            <img src="boton%20isabella.png" alt="Sello Isabella" class="seal-img" />
+          </button>
+
+          <!-- Toca el sello para abrir + Hand Indicator -->
+          <div class="open-instruction-wrapper">
+            <span class="open-instruction-text font-sans">TOCA EL SELLO PARA ABRIR</span>
+            <div class="hand-indicator">
+              <img src="mano.svg" alt="Indicador táctil" class="hand-icon" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Sections (Revealed after opening envelope) -->
+    <div id="main-content" class="main-content locked">
+
+      <!-- ========================================== -->
+      <!-- PANTALLA 2 — ISABELLA BEBÉ                 -->
+      <!-- ========================================== -->
+      <section id="screen-2" class="screen screen-baby">
+        <div class="screen-content">
+
+          <!-- 1. Mis 15 Años -->
+          <header class="header-graphic reveal">
+            <img src="mis%2015%20a%C3%B1os.png" alt="Mis 15 Años" class="title-graphic" />
+          </header>
+
+          <!-- 2. Video Circular del Bebé -->
+          <div class="baby-frame-wrapper reveal">
+            <div class="circular-frame video-circle">
+              <video 
+                id="baby-video" 
+                autoplay 
+                muted 
+                loop 
+                playsinline 
+                preload="metadata"
+                poster="bebe_poster.jpg"
+                class="baby-video">
+                <source src="animacion%20bebe.mp4" type="video/mp4" />
+                Tu navegador no admite reproducción de video.
+              </video>
+            </div>
+          </div>
+
+          <!-- 3. Isabella -->
+          <div class="name-wrapper reveal">
+            <img src="ISABELLA.svg" alt="Isabella" class="name-svg" />
+          </div>
+
+          <!-- 4. Indicador para deslizar (Flecha discreta) -->
+          <div class="scroll-indicator reveal">
+            <div class="scroll-arrows">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#DC8190" stroke-width="2.2">
+                <path d="M7 10l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 5. Corazón -->
+          <div class="heart-container reveal">
+            <img src="corazon.svg" alt="Corazón" class="heart-svg" />
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- PANTALLA 3 — ISABELLA NIÑA                 -->
+      <!-- ========================================== -->
+      <section id="screen-3" class="screen screen-portrait">
+        <div class="screen-content">
+
+          <!-- Ornamental Frame with Isabella Photo -->
+          <div class="portrait-frame-container reveal">
+            <div class="portrait-frame">
+              <img src="foto%20isabella.png" alt="Isabella 15 Años" class="portrait-img ken-burns" />
+            </div>
+          </div>
+
+          <!-- Corazón -->
+          <div class="heart-container reveal" style="margin-top: 16px;">
+            <img src="corazon.svg" alt="Corazón" class="heart-svg" />
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- PANTALLA 4 — INFORMACIÓN DEL EVENTO        -->
+      <!-- ========================================== -->
+      <section id="screen-4" class="screen screen-event">
+        <div class="screen-content">
+
+          <!-- Blessing & Parents Text -->
+          <div class="blessing-block">
+            <p class="blessing-text font-script reveal">
+              Con la bendición de Dios y el amor<br />de mis padres,
+            </p>
+            <h2 class="parents-names font-script reveal">
+              Yerika Lara &amp; Andrés Mora
+            </h2>
+            <p class="invitation-text font-script reveal">
+              tengo el honor de invitarte a compartir<br />este día tan especial.
+            </p>
+          </div>
+
+          <!-- Event Details Cards (Fecha, Ubicación, Hora) -->
+          <div class="event-cards-container">
+
+            <!-- FECHA -->
+            <div class="event-card reveal">
+              <div class="card-icon-wrap">
+                <img src="icono%20calendario.svg" alt="Calendario" class="card-icon" />
+              </div>
+              <div class="card-text-wrap">
+                <span class="card-highlight font-sans">10</span>
+                <span class="card-subtitle font-sans">OCT · 2026</span>
+              </div>
+            </div>
+
+            <!-- UBICACIÓN (Clickable Google Maps link) -->
+            <a href="https://share.google/23v2b67gVVmsMs5R3" target="_blank" rel="noopener noreferrer" class="event-card location-card reveal" aria-label="Ver ubicación en Google Maps">
+              <div class="card-icon-wrap">
+                <img src="ubicacion.svg" alt="Ubicación" class="card-icon" />
+              </div>
+              <div class="card-text-wrap">
+                <span class="card-title font-sans">La Candelaria</span>
+                <span class="card-subtitle font-sans">Casa de Eventos</span>
+                <span class="card-detail font-sans">Montería, Córdoba</span>
+              </div>
+              <div class="maps-badge font-sans">
+                <span>VER MAPA &#x2197;</span>
+              </div>
+            </a>
+
+            <!-- HORA -->
+            <div class="event-card reveal">
+              <div class="card-icon-wrap">
+                <img src="reloj.svg" alt="Reloj" class="card-icon" />
+              </div>
+              <div class="card-text-wrap">
+                <span class="card-highlight font-sans">8:00 p. m.</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- DRESS CODE SECTION -->
+          <div class="dresscode-wrapper reveal">
+            <div class="dresscode-card">
+              <img src="icono%20vestido%20hombre.svg" alt="Código de Vestuario: Vestidas - Demás invitadas color beige coctel largo o corto | Hombres - Color negro, traje formal" class="dresscode-svg" />
+            </div>
+          </div>
+
+          <!-- RESERVAS BUTTON (Link: https://wa.link/b6qceb) -->
+          <div class="reservas-wrapper reveal">
+            <a href="https://wa.link/b6qceb" target="_blank" rel="noopener noreferrer" class="reservas-button" aria-label="Reservar asistencia por WhatsApp">
+              <img src="RESERVAS.svg" alt="RESERVAS — Confirmar asistencia por WhatsApp" class="reservas-svg" />
+            </a>
+          </div>
+
+          <!-- GIFT SECTION -->
+          <div class="gift-wrapper">
+            <h3 class="gift-title font-script reveal">Regalo:</h3>
+            <p class="gift-subtitle font-script reveal">Lluvia de sobres</p>
+            <p class="te-espero font-script reveal">¡Te espero!</p>
+          </div>
+
+          <!-- COUNTDOWN TIMER SECTION -->
+          <div class="countdown-wrapper reveal">
+            <div id="countdown-header" class="countdown-header font-sans">FALTAN PARA MI GRAN DÍA</div>
+            
+            <div id="countdown-timer" class="countdown-timer">
+              <div class="time-block">
+                <span id="days" class="time-value font-sans">00</span>
+                <span class="time-label font-sans">DÍAS</span>
+              </div>
+              <div class="time-separator">:</div>
+              <div class="time-block">
+                <span id="hours" class="time-value font-sans">00</span>
+                <span class="time-label font-sans">HORAS</span>
+              </div>
+              <div class="time-separator">:</div>
+              <div class="time-block">
+                <span id="minutes" class="time-value font-sans">00</span>
+                <span class="time-label font-sans">MIN</span>
+              </div>
+              <div class="time-separator">:</div>
+              <div class="time-block">
+                <span id="seconds" class="time-value font-sans">00</span>
+                <span class="time-label font-sans">SEG</span>
+              </div>
+            </div>
+
+            <div id="event-status-msg" class="event-status-msg font-sans hidden"></div>
+          </div>
+
+          <!-- Footer Credit / Decorative End -->
+          <footer class="footer-decoration reveal">
+            <div class="small-divider"></div>
+            <p class="footer-text font-sans">Isabella · 15 Años</p>
+          </footer>
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+</body>
+</html>
